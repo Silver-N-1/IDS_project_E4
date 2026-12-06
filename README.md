@@ -100,4 +100,4 @@ Find the 15 bureau–mistake pairs most over-represented compared with the natio
 Step 2:
 Take the same bars, with a dot for each examiner who has at least 50 exams in that bureau. The labels "Ex k/m" and "Sch k/m" show how many of the qualifying examiners and driving schools (at least 50 exams in the bureau) are above the national average.
 Step 3:
-Keep only pairs where at least 60% of examiners (and at least 2 examiners) 
+Keep only pairs where at least 60% of examiners (and at least 2 examiners) are above the national average. Pairs are ranked by examiner share, then median examiner ratio, then bureau ratio.
