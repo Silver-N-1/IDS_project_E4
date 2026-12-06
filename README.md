@@ -9,8 +9,9 @@ Dataset from: https://andmed.eesti.ee/datasets/toimunud-soidueksamid-eestis?sear
 
 ### File meaning:
 1) Raw_data - original dataset from the database
-2) Cleaned_data - cleaned version of the original data for the prediction model
-3) E4_Driving_school.ipynb - file where data is cleaned and used to predict the best driving school, what influenced the test result
+2) MKM50_lisa18 - Annex 18 to the Regulation of the Minister of Economic Affairs and Communications No. 50 of 21 June 2011 “Procedure for the Examination of Motor Vehicle Drivers,Granting of Driving Rights, and Forms of Driving Licences, as well as Requirements for Examination Vehicles. In short, what special conditions mean.
+3) Cleaned_data - cleaned version of the original data for the prediction model
+4) E4_Driving_school.ipynb - file where data is cleaned and used to predict the best driving school, what influenced the test result
 
 
 ### How to replicate:
