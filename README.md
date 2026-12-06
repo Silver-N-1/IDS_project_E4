@@ -13,7 +13,8 @@ Dataset from: https://andmed.eesti.ee/datasets/toimunud-soidueksamid-eestis?sear
 3) E4_Driving_school.ipynb - file where data is cleaned and used to predict the best driving school, what influenced the test result
 
 
-### How to replicate:
+### How to replicate Driving School Rankings:
+
 To reproduce the exact same rankings, tables, and figures on another computer, follow these steps:
 
 1) Obtain the source dataset:
