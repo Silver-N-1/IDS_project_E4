@@ -40,7 +40,7 @@ Only nine columns are needed: KATEGOORIA (license category), SEISUND (exam outco
 
     Filter strictly to standard Category B to run the leave-one-out factor weight evaluation and the controlled seasonal and monthly regressions, generating the two final comparison charts. Because the pipeline uses no random data splitting and relies on fixed solver settings, running it on the same input file will always produce identical numbers and graphs.
 
-How to replicate Failures and Examiners:
+### How to replicate Failures and Examiners:
 
 1) Obtain the source dataset:
 
