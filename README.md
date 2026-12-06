@@ -12,7 +12,7 @@ Dataset from: https://andmed.eesti.ee/datasets/toimunud-soidueksamid-eestis?sear
 2) MKM50_lisa18 - Annex 18 to the Regulation of the Minister of Economic Affairs and Communications No. 50 of 21 June 2011 “Procedure for the Examination of Motor Vehicle Drivers,Granting of Driving Rights, and Forms of Driving Licences, as well as Requirements for Examination Vehicles. In short, what special conditions mean.
 3) Cleaned_data - cleaned version of the original data for the prediction model
 4) E4_Driving_school.ipynb - file where data is cleaned and used to predict the best driving school, what influenced the test result
-
+5) E4_examiner_bureau_mistakes.ipynb - file where examiner, bureau and mistake based patterns are analyzed
 
 ### How to replicate Driving School Rankings:
 
@@ -65,3 +65,39 @@ Rank the schools in two ways: by the highest relative risk per school (at least 
 Calculate each examiner's pass rate within each city, keeping only examiner–city pairs with at least 100 exams, and subtract the city's overall pass rate to find the strictest and most lenient examiners.
 For cities with at least three qualifying examiners, calculate the spread (highest minus lowest examiner pass rate) and standard deviation, and plot the lowest examiner, highest examiner and weighted city average for each city. The chart is saved as examiner_pass_rates_by_city.svg.
 Calculate pass rates for manual versus automatic exams and for first attempts versus retakes, then repeat the city spread calculation using only manual first-attempt exams (at least 50 exams per examiner, at least three examiners per city) to check whether examiner differences remain once car type and retakes are removed. Because the pipeline uses no random data splitting or model fitting, running it on the same input file will always produce identical numbers and graphs.
+
+### How to replicate examiner, bureau and mistake based pattern results (only for category B):
+
+1) Prepare the input file and environment:
+
+Saves the cleaned exam table as yEvery_cleaned.csv, the file that came from the code above. Besides the nine columns listed above, this analysis also needs MITTEARVESTATUD (skills marked as not passed) and VEAD (recorded errors). Both contain one or more Estonian codes separated by "|". Both of those columns will be described in this readme chapter as "mistakes" from now on, although on all graphs they are shown separately.
+
+2) Standardise bureau names and load the data:
+
+Merges every bureau name containing "tallinn" into a single "Tallinn" and overwrites yEvery_cleaned.csv, which is safe to re-run. Then loads the file, keeping only Category B exams and translating the Estonian mistake codes into English labels using manually written dictionaries. It also adds a month column and marks an exam as passed (1) only when SEISUND is SOORITATUD. Every other row counts as 0 (there are only two unique rows in the clean file).
+
+3) Detect examiners who move between bureaus and plot bureau pass rates:
+
+An examiner counts as working in several bureaus if they have at least 20 exams in each of at least 2 bureaus. A month is "active" in a bureau when the examiner gave at least 3 exams there. Gaps of up to 10 empty months do not end a work period, and periods shorter than 8 months are ignored. The start and end of each remaining period are recorded as "arrived" and "left" events, except when they fall within 10 months of the start or end of the dataset.
+
+Pass rates are 3-month centred rolling averages, drawn only for bureaus with at least 100 exams and for windows with at least 40 exams. This step saves eksamineerijate_liikumised.csv (the events table) in the working folder.
+
+4) Rank examiner strictness and compare mistake patterns:
+
+Each multi-bureau examiner is compared with all other examiners in the same bureau in the same month, using only months with at least 5 other exams. The result is an expected pass rate, the difference in percentage points and a binomial z-score. Examiners with at least 100 exams and at least one move event are ranked, and the 3 strictest and 3 most lenient are carried into the charts.
+
+The charts show their bureau's pass rate with and without them, and a heatmap of the 8 mistakes whose frequency differs most between their bureaus (a mistake needs at least 5 occurrences). A bureau-level heatmap shows the 12 most common mistakes against the national rate (nothing to do with examiners). Each mistake is counted once per exam.
+
+5) Generate the seasonal mistake charts:
+
+The 8 most frequent mistakes by calendar month, nationally and per bureau, for both mistake columns.
+
+6) Generate the bureau mistake charts:
+
+This was done as a three step process with useful results coming only from the third step.
+Step 1:
+Find the 15 bureau–mistake pairs most over-represented compared with the national average (bureau % divided by national %), requiring at least 10 occurrences and at least 0.1% nationally. 
+Step 2:
+Take the same bars, with a dot for each examiner who has at least 50 exams in that bureau. The labels "Ex k/m" and "Sch k/m" show how many of the qualifying examiners and driving schools (at least 50 exams in the bureau) are above the national average.
+Step 3:
+Keep only pairs where at least 60% of examiners (and at least 2 examiners) 
