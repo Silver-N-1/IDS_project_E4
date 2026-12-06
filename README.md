@@ -7,13 +7,17 @@ Dataset from: https://andmed.eesti.ee/datasets/toimunud-soidueksamid-eestis?sear
 
 #### Project authors: Jan-Erik Kärner, Silver Nõgols, Kaur Jürgenson.
 
-### File meaning:
+### File and folder meaning:
 1) Raw_data - original dataset from the database
 2) Extras - contains official reference documentation and legal annexes from the  Estonian Transport Administration and Riigi Teataja that explain how to read, decode, and interpret the raw driving exam CSV files
-3) Cleaned_data - cleaned version of the original data for the prediction model
-4) E4_Driving_school.ipynb - file where data is cleaned and used to predict the best driving school, what influenced the test result
-5) E4_Failures_and_Examiners.ipynb - file that analyses Category B failure reasons, shows which errors are unusually common at which driving schools, and compares examiners' pass rates within cities, including the effect of car type and retakes
-6) E4_examiner_bureau_mistakes.ipynb - file where examiner, bureau and mistake based patterns are analyzed
+3) README-se-AA(1).md: The official dataset guide (in Estonian and English) defining every CSV column along with instructions for properly importing the UTF-8 CSV files.
+4) MKM50_lisa18.pdf: (Annex 18 to Regulation No. 50): The official lookup table for the numeric codes in the ERITINGIMUSED column.
+5) MKM_28092020_m59lisa3.pdf: (Annex 3 to Regulation No. 50): The legal specifications, diagrams, and grading rules for Stage 1 mandatory maneuvering exercises. Including time limits and exercise-level failure criteria.
+6) m50_lisa4.pdf: (Annex 4 to Regulation No. 50): The legal checklist of Stage 2 on-road driving skills and traffic behavior competencies evaluated during the test, along with the three-tier grading scale.
+7) Cleaned_data - cleaned version of the original data for the prediction model
+8) E4_Driving_school.ipynb - file where data is cleaned and used to predict the best driving school, what influenced the test result
+9) E4_Failures_and_Examiners.ipynb - file that analyses Category B failure reasons, shows which errors are unusually common at which driving schools, and compares examiners' pass rates within cities, including the effect of car type and retakes
+10) E4_examiner_bureau_mistakes.ipynb - file where examiner, bureau and mistake based patterns are analyzed
 
 ### How to replicate Driving School Rankings:
 
