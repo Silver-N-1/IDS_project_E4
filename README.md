@@ -12,7 +12,8 @@ Dataset from: https://andmed.eesti.ee/datasets/toimunud-soidueksamid-eestis?sear
 2) MKM50_lisa18 - Annex 18 to the Regulation of the Minister of Economic Affairs and Communications No. 50 of 21 June 2011 “Procedure for the Examination of Motor Vehicle Drivers,Granting of Driving Rights, and Forms of Driving Licences, as well as Requirements for Examination Vehicles. In short, what special conditions mean.
 3) Cleaned_data - cleaned version of the original data for the prediction model
 4) E4_Driving_school.ipynb - file where data is cleaned and used to predict the best driving school, what influenced the test result
-5) E4_examiner_bureau_mistakes.ipynb - file where examiner, bureau and mistake based patterns are analyzed
+5) E4_Failures_and_Examiners.ipynb - file that analyses Category B failure reasons, shows which errors are unusually common at which driving schools, and compares examiners' pass rates within cities, including the effect of car type and retakes
+6) E4_examiner_bureau_mistakes.ipynb - file where examiner, bureau and mistake based patterns are analyzed
 
 ### How to replicate Driving School Rankings:
 
@@ -40,7 +41,7 @@ Only nine columns are needed: KATEGOORIA (license category), SEISUND (exam outco
 
     Filter strictly to standard Category B to run the leave-one-out factor weight evaluation and the controlled seasonal and monthly regressions, generating the two final comparison charts. Because the pipeline uses no random data splitting and relies on fixed solver settings, running it on the same input file will always produce identical numbers and graphs.
 
-### How to replicate Failures and Examiners:
+### How to replicate the analysis of driving school failure reasons and examiner effects on pass rates:
 
 1) Obtain the source dataset:
 
