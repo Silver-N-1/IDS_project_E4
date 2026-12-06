@@ -9,7 +9,7 @@ Dataset from: https://andmed.eesti.ee/datasets/toimunud-soidueksamid-eestis?sear
 
 ### File meaning:
 1) Raw_data - original dataset from the database
-2) MKM50_lisa18 - Annex 18 to the Regulation of the Minister of Economic Affairs and Communications No. 50 of 21 June 2011 “Procedure for the Examination of Motor Vehicle Drivers,Granting of Driving Rights, and Forms of Driving Licences, as well as Requirements for Examination Vehicles. In short, what special conditions mean.
+2) Extras - contains official reference documentation and legal annexes from the  Estonian Transport Administration and Riigi Teataja that explain how to read, decode, and interpret the raw driving exam CSV files
 3) Cleaned_data - cleaned version of the original data for the prediction model
 4) E4_Driving_school.ipynb - file where data is cleaned and used to predict the best driving school, what influenced the test result
 5) E4_Failures_and_Examiners.ipynb - file that analyses Category B failure reasons, shows which errors are unusually common at which driving schools, and compares examiners' pass rates within cities, including the effect of car type and retakes
